@@ -9,5 +9,7 @@ if (array_key_exists ("callback", $_GET)) {
 
 $outp = array ("answer" => "15");
 
-echo $callback . "(".json_encode($outp).")";
+// XSS mitigation: Escape the callback parameter using htmlentities with ENT_QUOTES
+// to prevent malicious scripts from being injected through user-controlled input
+echo htmlentities($callback, ENT_QUOTES) . "(".json_encode($outp).")";
 ?>
